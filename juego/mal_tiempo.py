@@ -15,20 +15,36 @@ ZONAS_CON_TORMENTA = (Zona.ARRECIFE, Zona.MAR_ABIERTO)
 P_TORMENTA = Fraction(1, 4)
 
 
+def hay_riesgo(accion):
+    return accion.pesca != Pesca.NINGUNA and accion.destino in ZONAS_CON_TORMENTA
+
+
+def tormenta(estado, j):
+    """Estado después de que la tormenta golpea al jugador j."""
+    return estado.con(
+        zonas=cambiar(estado.zonas, j, Zona.PUERTO),
+        puntos=cambiar(estado.puntos, j, max(estado.puntos[j] - 1, 0)),
+    )
+
+
 class MalTiempo(JuegoBase):
     nombre = "Mal tiempo"
 
     def resultados(self, estado, accion):
         normales = super().resultados(estado, accion)
-        if accion.pesca == Pesca.NINGUNA or accion.destino not in ZONAS_CON_TORMENTA:
+        if not hay_riesgo(accion):
             return normales
-        j = estado.jugador
         lista = []
         for p, nuevo in normales:
-            golpeado = nuevo.con(
-                zonas=cambiar(nuevo.zonas, j, Zona.PUERTO),
-                puntos=cambiar(nuevo.puntos, j, max(nuevo.puntos[j] - 1, 0)),
-            )
             lista.append((p * (1 - P_TORMENTA), nuevo))
-            lista.append((p * P_TORMENTA, golpeado))
+            lista.append((p * P_TORMENTA, tormenta(nuevo, estado.jugador)))
         return lista
+
+    def lanzar(self, estado, accion, dados):
+        nuevo, texto = super().lanzar(estado, accion, dados)
+        if not hay_riesgo(accion):
+            return nuevo, texto
+        cara = dados.d4()
+        if cara == 1:
+            return tormenta(nuevo, estado.jugador), f"{texto}; clima d4 = 1, tormenta"
+        return nuevo, f"{texto}; clima d4 = {cara}, sin tormenta"

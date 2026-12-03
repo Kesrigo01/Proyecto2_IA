@@ -4,6 +4,7 @@ from fractions import Fraction as F
 from ia.minimax import Minimax
 from juego.estado import estado_inicial
 from juego.juego import Juego, JuegoBase
+from juego.mal_tiempo import MalTiempo
 from juego.mapa import Zona
 
 
@@ -54,6 +55,17 @@ class TestMinimax(unittest.TestCase):
         self.assertEqual(ia.valor(estado), F(5, 6))
         mejor = max(juego.acciones(estado), key=lambda a: ia.valor_accion(estado, a))
         self.assertEqual(mejor.destino, Zona.MANGLAR)
+
+
+class TestCache(unittest.TestCase):
+    def test_mismo_valor_con_menos_nodos(self):
+        for juego in (JuegoBase(), MalTiempo()):
+            estado = juego.inicial().con(zonas=(Zona.BAHIA, Zona.ARRECIFE), turno=3)
+            con, sin = Minimax(juego), Minimax(juego, usar_cache=False)
+            for accion in juego.acciones(estado):
+                self.assertEqual(con.valor_accion(estado, accion),
+                                 sin.valor_accion(estado, accion))
+            self.assertLess(con.nodos, sin.nodos)
 
 
 if __name__ == "__main__":

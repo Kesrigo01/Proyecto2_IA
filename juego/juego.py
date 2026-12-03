@@ -2,10 +2,10 @@
 
 from abc import ABC, abstractmethod
 
-from .acciones import acciones_legales
+from .acciones import Pesca, acciones_legales
 from .estado import PNJ, estado_inicial
 from .final import utilidad
-from .pesca import resultados
+from .pesca import aplicar, peces_por_cara, resultados
 
 
 class Juego(ABC):
@@ -56,3 +56,13 @@ class JuegoBase(Juego):
 
     def resultados(self, estado, accion):
         return resultados(estado, accion)
+
+    def lanzar(self, estado, accion, dados):
+        """Juega la acción con dados reales. Devuelve el estado nuevo y qué pasó."""
+        if accion.pesca == Pesca.NINGUNA:
+            return aplicar(estado, accion, 0), "no pesca"
+        caras = peces_por_cara(estado, accion)
+        cara = dados.d6() if len(caras) == 6 else dados.d4()
+        capturados = caras[cara - 1]
+        return (aplicar(estado, accion, capturados),
+                f"d{len(caras)} = {cara}, peces capturados: {capturados}")

@@ -5,6 +5,7 @@ Si hay empate, se quedan con la primera acción en el orden de juego.acciones().
 
 import random
 
+from .decision import decidir
 from .minimax import Minimax
 
 
@@ -18,10 +19,7 @@ class JugadorMinimax:
 
     def elegir(self, estado):
         if estado not in self.elegidas:
-            mejor = max if self.juego.juega_max(estado) else min
-            self.elegidas[estado] = mejor(
-                self.juego.acciones(estado),
-                key=lambda accion: self.ia.valor_accion(estado, accion))
+            self.elegidas[estado] = decidir(self.ia, estado).elegida
         return self.elegidas[estado]
 
 

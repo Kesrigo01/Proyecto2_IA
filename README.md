@@ -41,8 +41,8 @@ python3 -m unittest
 | Nodos y tiempo con y sin caché | `python3 -m experimentos.medir_cache` | |
 
 La semilla por defecto es 2026. Las partidas por defecto son 10 000 (experimentos 2 y 4) y
-1 000 por combinación (experimento 3). `medir_cache` también recorre los árboles sin caché y
-puede tardar varios minutos.
+1 000 por combinación (experimento 3). `medir_cache` tarda cerca de 20 segundos. Los experimentos
+2 y 4 comparan el juego base con mal tiempo; no incluyen carnada.
 
 ## Estructura
 

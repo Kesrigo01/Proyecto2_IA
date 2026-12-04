@@ -6,7 +6,7 @@ Universidad del Valle. Incluye el juego base y las variantes carnada y mal tiemp
 
 ## Requisitos
 
-Python 3.10 o superior. No usa librerías externas. Todos los comandos se ejecutan desde la raíz
+Python 3 (probado con 3.14). No usa librerías externas. Todos los comandos se ejecutan desde la raíz
 del repositorio.
 
 ```

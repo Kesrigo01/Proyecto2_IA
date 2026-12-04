@@ -26,5 +26,5 @@
 
 ## Pendiente
 
-- [ ] Rehacer en papel el árbol de `docs/informe_1.md`.
+- [ ] Repasar en papel el árbol de `docs/informe_1.md`.
 - [ ] Simulacro con Pablo (criterio de la issue).

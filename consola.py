@@ -3,16 +3,16 @@
 Uso: python3 consola.py
 """
 
-from time import perf_counter
-
+from ia.decision import decidir
 from ia.minimax import Minimax
+from juego.carnada import Carnada
 from juego.dados import Dados
 from juego.estado import PERSONA, PNJ, TURNOS_TOTALES
 from juego.juego import JuegoBase
 from juego.mal_tiempo import MalTiempo
 from juego.mapa import Zona
 
-JUEGOS = (JuegoBase, MalTiempo)
+JUEGOS = (JuegoBase, MalTiempo, Carnada)
 
 
 def elegir_opcion(titulo, opciones):
@@ -36,11 +36,14 @@ def pedir_semilla():
         print("Opción no válida")
 
 
-def mostrar_estado(estado):
+def mostrar_estado(juego, estado):
+    con_carnada = any(juego.inicial().carnadas)
     print(f"\n--- Turno {estado.turno + 1} de {TURNOS_TOTALES} ---")
     for nombre, j in (("Persona", PERSONA), ("PNJ", PNJ)):
         red = "usada" if estado.red_usada[j] else "disponible"
-        print(f"{nombre}: {estado.zonas[j].name}, {estado.puntos[j]} puntos, red {red}")
+        carnada = f", carnadas {estado.carnadas[j]}" if con_carnada else ""
+        print(f"{nombre}: {estado.zonas[j].name}, {estado.puntos[j]} puntos, "
+              f"red {red}{carnada}")
     print("Peces:", ", ".join(f"{z.name} {estado.peces[z]}"
                               for z in Zona if z != Zona.PUERTO))
 
@@ -51,17 +54,15 @@ def turno_persona(juego, estado):
 
 
 def turno_pnj(juego, estado):
-    """Elige la acción de mayor valor. Si hay empate, la primera de la lista."""
-    ia = Minimax(juego)
-    inicio = perf_counter()
-    valores = {a: ia.valor_accion(estado, a) for a in juego.acciones(estado)}
-    tiempo = perf_counter() - inicio
-    elegida = max(valores, key=valores.get)
+    """Elige la acción de mayor valor (regla de desempate en ia/decision.py)."""
+    d = decidir(Minimax(juego), estado)
     print("Turno del PNJ:")
-    for accion, valor in valores.items():
+    for accion, valor in d.valores.items():
         print(f"  {accion}: {valor} ({float(valor):.4f})")
-    print(f"Nodos: {ia.nodos}, tiempo: {tiempo:.3f} s")
-    return elegida
+    print(f"Nodos: {d.nodos}, tiempo: {d.tiempo:.3f} s")
+    if d.hubo_empate:
+        print("Empate: se elige la primera acción en el orden de juego.acciones")
+    return d.elegida
 
 
 def main():
@@ -69,7 +70,7 @@ def main():
     dados = Dados(pedir_semilla())
     estado = juego.inicial()
     while not juego.es_terminal(estado):
-        mostrar_estado(estado)
+        mostrar_estado(juego, estado)
         turno = turno_persona if estado.jugador == PERSONA else turno_pnj
         accion = turno(juego, estado)
         estado, texto = juego.lanzar(estado, accion, dados)

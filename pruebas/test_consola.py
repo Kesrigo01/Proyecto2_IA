@@ -18,7 +18,8 @@ def jugar(respuestas):
 
 class TestConsola(unittest.TestCase):
     def test_partida_completa_en_cada_juego(self):
-        for opcion, nombre in (("1", "Juego base"), ("2", "Mal tiempo")):
+        for opcion, nombre in (("1", "Juego base"), ("2", "Mal tiempo"),
+                               ("3", "Carnada")):
             texto = jugar([opcion, "7"])
             self.assertIn(nombre, texto)
             self.assertEqual(texto.count("Nodos:"), 3)

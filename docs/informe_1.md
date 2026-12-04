@@ -59,7 +59,7 @@ pez con tormenta, 3/8 sin pez ni tormenta y 1/8 sin pez y con tormenta.
 ## 4. Árbol de los dos últimos turnos, a mano
 
 Partida real del juego base, minimax contra minimax, semilla 20: el log está en
-`partidas/base_semilla20.txt` y se repite desde la raíz con
+`docs/partidas/base_semilla20.txt` y se repite desde la raíz con
 `python3 consola.py < docs/partidas/base_semilla20_entradas.txt`.
 
 **Estado antes del turno 5:** juega la persona (MIN). Van 2 a 2 y las dos lanchas están en el

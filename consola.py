@@ -3,8 +3,7 @@
 Uso: python3 consola.py
 """
 
-from time import perf_counter
-
+from ia.decision import decidir
 from ia.minimax import Minimax
 from juego.dados import Dados
 from juego.estado import PERSONA, PNJ, TURNOS_TOTALES
@@ -51,17 +50,15 @@ def turno_persona(juego, estado):
 
 
 def turno_pnj(juego, estado):
-    """Elige la acción de mayor valor. Si hay empate, la primera de la lista."""
-    ia = Minimax(juego)
-    inicio = perf_counter()
-    valores = {a: ia.valor_accion(estado, a) for a in juego.acciones(estado)}
-    tiempo = perf_counter() - inicio
-    elegida = max(valores, key=valores.get)
+    """Elige la acción de mayor valor (regla de desempate en ia/decision.py)."""
+    d = decidir(Minimax(juego), estado)
     print("Turno del PNJ:")
-    for accion, valor in valores.items():
+    for accion, valor in d.valores.items():
         print(f"  {accion}: {valor} ({float(valor):.4f})")
-    print(f"Nodos: {ia.nodos}, tiempo: {tiempo:.3f} s")
-    return elegida
+    print(f"Nodos: {d.nodos}, tiempo: {d.tiempo:.3f} s")
+    if d.hubo_empate:
+        print("Empate: se elige la primera acción en el orden de juego.acciones")
+    return d.elegida
 
 
 def main():

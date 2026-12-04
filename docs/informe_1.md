@@ -66,59 +66,105 @@ Partida real del juego base, minimax contra minimax, semilla 20: el log está en
 Arrecife. Quedan 3 peces en Manglar, 1 en Bahía, 4 en Arrecife y 1 en Mar abierto. La persona
 ya usó la red; el PNJ no.
 
-Notación: P = puntos de la persona, J = puntos del PNJ. El valor es
-(probabilidad de que gane el PNJ) − (probabilidad de que gane la persona).
+P = puntos de la persona, J = puntos del PNJ.
 
-### 4.1 Turno 6: valor de cada nodo MAX
+### 4.1 Método
 
-Cada fila es un resultado del turno 5. El PNJ, desde el Arrecife, puede pescar en Arrecife,
-Manglar, Bahía o Mar abierto, con anzuelo o con red. Hay estorbo donde está la persona.
+Se calcula de abajo hacia arriba: primero el turno 6 (MAX) y después el turno 5 (MIN).
 
-| Nodo | Persona en | P–J | Mejor acción del PNJ y cuenta | Valor |
-| --- | --- | --- | --- | --- |
-| A0 | Arrecife, sin pez | 2–2 | Manglar, anzuelo: 5/6 gana, 1/6 empata | 5/6 |
-| A1 | Arrecife, pescó | 5–2 | Mar abierto, red: 1/2 saca el pez (6–5, gana) y 1/2 pierde: 1/2 − 1/2 | 0 |
-| B0 | Manglar, sin pez | 2–2 | Manglar, anzuelo con estorbo: 2/3 gana, 1/3 empata | 2/3 |
-| B1 | Manglar, pescó | 3–2 | Bahía, anzuelo: 2/3 gana (4–3), 1/3 pierde: 2/3 − 1/3 | 1/3 |
-| C0 | Bahía, sin pez | 2–2 | Manglar, anzuelo: 5/6 gana, 1/6 empata | 5/6 |
-| C1 | Bahía, pescó | 4–2 | Arrecife, anzuelo: 1/2 gana (5–4), 1/2 pierde: 1/2 − 1/2 | 0 |
-| D0 | Mar abierto, sin pez | 2–2 | Manglar, anzuelo: 5/6 gana, 1/6 empata | 5/6 |
-| D1 | Mar abierto, pescó | 6–2 | Arrecife, red: con 4 saca 2 peces (8–6, gana) 1/4; si no, pierde 3/4 | −1/2 |
+Sea D = P − J la ventaja de la persona antes del turno 6 y g los puntos que saca el PNJ. Si
+g > D gana (+1), si g = D empata (0) y si g < D pierde (−1). El valor de una acción es
+(probabilidad de ganar) − (probabilidad de perder).
 
-Comprobación de las alternativas: valor de cada acción del PNJ (n/d = la zona se quedó sin
-peces y moverse allí sin pescar no suma puntos).
+Sin estorbo, desde el Arrecife el PNJ tiene estas opciones:
 
-| Nodo | Arr. anz. | Arr. red | Man. anz. | Man. red | Bah. anz. | Bah. red | Mar anz. | Mar red | Máx. |
+| Acción | Puntos g y probabilidad |
+| --- | --- |
+| Arrecife, anzuelo (pide 4) | 3 con 1/2; 0 con 1/2 |
+| Arrecife, red | 0 con 1/2; 3 con 1/4; 6 con 1/4 |
+| Manglar, anzuelo (pide 2) | 1 con 5/6; 0 con 1/6 |
+| Manglar, red | 0 con 1/2; 1 con 1/4; 2 con 1/4 |
+| Bahía, anzuelo (pide 3; queda 1 pez) | 2 con 2/3; 0 con 1/3 |
+| Bahía, red (tope de 1 pez) | 2 con 1/2; 0 con 1/2 |
+| Mar abierto, anzuelo (pide 6; queda 1 pez) | 4 con 1/6; 0 con 5/6 |
+| Mar abierto, red (tope de 1 pez) | 4 con 1/2; 0 con 1/2 |
+
+Donde está la persona hay estorbo: el anzuelo pide 1 más y la red saca 1 pez menos (1 pez
+con 1/4, solo con la cara 4). Si la zona ya no tiene peces, g = 0.
+
+### 4.2 Turno 6: los ocho nodos MAX
+
+El nombre indica adónde fue la persona (A Arrecife, B Manglar, C Bahía, D Mar abierto) y si
+sacó 1 pez (1) o ninguno (0).
+
+**Nodos con D = 0 (2–2).** Cualquier pez gana y no sacar nada empata, así que el valor de
+cada acción es la probabilidad de sacar al menos un pez.
+
+| Nodo | Arr. anz. | Arr. red | Man. anz. | Man. red | Bah. anz. | Bah. red | Mar anz. | Mar red | Máximo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A0 | 1/3 | 1/4 | **5/6** | 1/2 | 2/3 | 1/2 | 1/6 | 1/2 | 5/6 |
-| A1 | −2/3 | −3/4 | −1 | −1 | −1 | −1 | −2/3 | **0** | 0 |
-| B0 | 1/2 | 1/2 | **2/3** | 1/4 | 2/3 | 1/2 | 1/6 | 1/2 | 2/3 |
-| B1 | 0 | 0 | −1/3 | −3/4 | **1/3** | 0 | −2/3 | 0 | 1/3 |
-| C0 | 1/2 | 1/2 | **5/6** | 1/2 | 1/2 | 1/4 | 1/6 | 1/2 | 5/6 |
-| C1 | **0** | 0 | −1 | −3/4 | n/d −1 | n/d −1 | −2/3 | 0 | 0 |
-| D0 | 1/2 | 1/2 | **5/6** | 1/2 | 2/3 | 1/2 | 0 | 1/4 | 5/6 |
-| D1 | −1 | **−1/2** | −1 | −1 | −1 | −1 | n/d −1 | n/d −1 | −1/2 |
+| A0 (estorbo en Arrecife) | 1/3 | 1/4 | **5/6** | 1/2 | 2/3 | 1/2 | 1/6 | 1/2 | 5/6 |
+| B0 (estorbo en Manglar) | 1/2 | 1/2 | **2/3** | 1/4 | 2/3 | 1/2 | 1/6 | 1/2 | 2/3 |
+| C0 (estorbo en Bahía) | 1/2 | 1/2 | **5/6** | 1/2 | 1/2 | 1/4 | 1/6 | 1/2 | 5/6 |
+| D0 (estorbo en Mar abierto) | 1/2 | 1/2 | **5/6** | 1/2 | 2/3 | 1/2 | 0 | 1/4 | 5/6 |
 
-Ejemplos: en A0, Arrecife con red y estorbo solo saca 1 pez con la cara 4 (1/4). En B1,
-Manglar con red y estorbo solo empata con la cara 4 y pierde con las demás: 3/4·(−1) + 1/4·0 =
-−3/4. En C1 el Manglar suma como mucho 1 pez con anzuelo (4–3, pierde).
+**A1: la persona sacó un pez en el Arrecife (5–2, D = 3; estorbo en Arrecife).**
 
-### 4.2 Turno 5: nodo MIN
+- Arrecife, anzuelo (pide 5): empata con 1/3, pierde con 2/3 → −2/3.
+- Arrecife, red: 1 pez empata con 1/4, pierde con 3/4 → −3/4.
+- Manglar y Bahía: sacan 2 puntos como mucho, menos que 3 → −1 con cualquier pesca.
+- Mar abierto, anzuelo: gana con 1/6, pierde con 5/6 → −2/3.
+- Mar abierto, red: gana con 1/2, pierde con 1/2 → **0**.
+
+Máximo: **0**.
+
+**B1: la persona sacó un pez en el Manglar (3–2, D = 1; estorbo en Manglar).**
+
+- Arrecife, anzuelo: 1/2 − 1/2 = 0. Arrecife, red: 1/2 − 1/2 = 0.
+- Manglar, anzuelo (pide 3): empata con 2/3, pierde con 1/3 → −1/3.
+- Manglar, red: empata con 1/4, pierde con 3/4 → −3/4.
+- Bahía, anzuelo: gana con 2/3, pierde con 1/3 → **1/3**.
+- Bahía, red: 1/2 − 1/2 = 0.
+- Mar abierto, anzuelo: 1/6 − 5/6 = −2/3. Mar abierto, red: 1/2 − 1/2 = 0.
+
+Máximo: **1/3**.
+
+**C1: la persona sacó el único pez de la Bahía (4–2, D = 2; la Bahía queda vacía).**
+
+- Arrecife, anzuelo: gana con 1/2, pierde con 1/2 → **0**. Arrecife, red: 1/2 − 1/2 = 0.
+- Manglar, anzuelo: 1 punto no alcanza → −1.
+- Manglar, red: 2 peces empatan con 1/4; pierde con 3/4 → −3/4.
+- Bahía sin pesca: −1.
+- Mar abierto, anzuelo: 1/6 − 5/6 = −2/3. Mar abierto, red: 1/2 − 1/2 = 0.
+
+Máximo: **0**, con tres acciones empatadas.
+
+**D1: la persona sacó el único pez de Mar abierto (6–2, D = 4; Mar abierto queda vacío).**
+
+- Arrecife, anzuelo: 3 puntos no alcanzan → −1.
+- Arrecife, red: 2 peces dan 6 puntos y ganan con 1/4; con 0 o 1 pez pierde, 3/4 →
+  1/4 − 3/4 = **−1/2**.
+- Manglar y Bahía: 2 puntos como mucho → −1. Mar abierto sin pesca: −1.
+
+Máximo: **−1/2**.
+
+### 4.3 Turno 5: nodo MIN
+
+La persona está en el Arrecife y ya usó la red: solo puede usar anzuelo.
 
 ```
 MIN (persona)
- |-- Arrecife, anzuelo (estorbo, pide 5)  AZAR: 2/3 A0 + 1/3 A1 = 2/3·5/6 + 1/3·0      =  5/9
- |-- Manglar, anzuelo (pide 2)            AZAR: 1/6 B0 + 5/6 B1 = 1/6·2/3 + 5/6·1/3    =  7/18
- |-- Bahía, anzuelo (pide 3)              AZAR: 1/3 C0 + 2/3 C1 = 1/3·5/6 + 2/3·0      =  5/18  <-- mínimo
- +-- Mar abierto, anzuelo (pide 6)        AZAR: 5/6 D0 + 1/6 D1 = 5/6·5/6 − 1/6·1/2    = 11/18
+ |-- Arrecife (estorbo, pide 5)  2/3·A0 + 1/3·A1 = 2/3·5/6 + 1/3·0     = 10/18         =  5/9
+ |-- Manglar (pide 2)            1/6·B0 + 5/6·B1 = 1/6·2/3 + 5/6·1/3   = 2/18 + 5/18   =  7/18
+ |-- Bahía (pide 3)              1/3·C0 + 2/3·C1 = 1/3·5/6 + 2/3·0     = 5/18          =  5/18  <-- mínimo
+ +-- Mar abierto (pide 6)        5/6·D0 + 1/6·D1 = 5/6·5/6 + 1/6·(−1/2) = 25/36 − 3/36 = 11/18
 ```
 
-**Valor del nodo MIN = 5/18**, igual al del programa (`pruebas/test_arbol_informe.py`). La
-persona fue a la Bahía, como en la partida real, sacó el pez (6 en el d6) y dejó al PNJ en C1. Allí el PNJ empata
-en valor 0 entre tres acciones (Arrecife con anzuelo, Arrecife con red y Mar abierto con red) y
-el desempate elige la primera: Arrecife con anzuelo. Sacó 6 y ganó 5 a 4.
+**Valor del nodo MIN = 5/18**, igual al del programa (`pruebas/test_arbol_informe.py`). En la
+partida la persona fue a la Bahía, sacó el pez (6 en el d6) y dejó al PNJ en C1. Allí empatan en
+0 Arrecife con anzuelo, Arrecife con red y Mar abierto con red; el desempate elige la primera.
+El PNJ sacó 6 y ganó 5 a 4.
 
-### 4.3 Desempate
+### 4.4 Desempate
 
 Se elige la primera acción en el orden fijo de las acciones legales: quedarse antes que
 moverse, vecinas por número de zona y, en cada destino, anzuelo, anzuelo con carnada y red

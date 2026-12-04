@@ -1,0 +1,89 @@
+Elige el juego:
+  1. Juego base
+  2. Mal tiempo
+  3. Carnada
+Opción: Semilla (Enter para una al azar): 
+--- Turno 1 de 6 ---
+Persona: PUERTO, 0 puntos, red disponible
+PNJ: PUERTO, 0 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 3, ARRECIFE 4, MAR_ABIERTO 1
+Tu turno:
+  1. PUERTO + sin pesca
+  2. MANGLAR + anzuelo
+  3. MANGLAR + red
+  4. BAHIA + anzuelo
+  5. BAHIA + red
+Opción: Acción: BAHIA + anzuelo
+Resultado: d6 = 6, peces capturados: 1
+
+--- Turno 2 de 6 ---
+Persona: BAHIA, 2 puntos, red disponible
+PNJ: PUERTO, 0 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 2, ARRECIFE 4, MAR_ABIERTO 1
+Turno del PNJ:
+  PUERTO + sin pesca: -97/144 (-0.6736)
+  MANGLAR + anzuelo: -79/288 (-0.2743)
+  MANGLAR + red: -791/1728 (-0.4578)
+  BAHIA + anzuelo: -19/72 (-0.2639)
+  BAHIA + red: -139/288 (-0.4826)
+Nodos: 18835, tiempo: 0.187 s
+Acción: BAHIA + anzuelo
+Resultado: d6 = 6, peces capturados: 1
+
+--- Turno 3 de 6 ---
+Persona: BAHIA, 2 puntos, red disponible
+PNJ: BAHIA, 2 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 1, ARRECIFE 4, MAR_ABIERTO 1
+Tu turno:
+  1. BAHIA + anzuelo
+  2. BAHIA + red
+  3. PUERTO + sin pesca
+  4. ARRECIFE + anzuelo
+  5. ARRECIFE + red
+Opción: Acción: ARRECIFE + red
+Resultado: d4 = 2, peces capturados: 0
+
+--- Turno 4 de 6 ---
+Persona: ARRECIFE, 2 puntos, red usada
+PNJ: BAHIA, 2 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 1, ARRECIFE 4, MAR_ABIERTO 1
+Turno del PNJ:
+  BAHIA + anzuelo: 2/9 (0.2222)
+  BAHIA + red: 1/6 (0.1667)
+  PUERTO + sin pesca: -2/9 (-0.2222)
+  ARRECIFE + anzuelo: 13/27 (0.4815)
+  ARRECIFE + red: 31/72 (0.4306)
+Nodos: 770, tiempo: 0.007 s
+Acción: ARRECIFE + anzuelo
+Resultado: d6 = 3, peces capturados: 0
+
+--- Turno 5 de 6 ---
+Persona: ARRECIFE, 2 puntos, red usada
+PNJ: ARRECIFE, 2 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 1, ARRECIFE 4, MAR_ABIERTO 1
+Tu turno:
+  1. ARRECIFE + anzuelo
+  2. MANGLAR + anzuelo
+  3. BAHIA + anzuelo
+  4. MAR_ABIERTO + anzuelo
+Opción: Acción: BAHIA + anzuelo
+Resultado: d6 = 6, peces capturados: 1
+
+--- Turno 6 de 6 ---
+Persona: BAHIA, 4 puntos, red usada
+PNJ: ARRECIFE, 2 puntos, red disponible
+Peces: MANGLAR 3, BAHIA 0, ARRECIFE 4, MAR_ABIERTO 1
+Turno del PNJ:
+  ARRECIFE + anzuelo: 0 (0.0000)
+  ARRECIFE + red: 0 (0.0000)
+  MANGLAR + anzuelo: -1 (-1.0000)
+  MANGLAR + red: -3/4 (-0.7500)
+  BAHIA + sin pesca: -1 (-1.0000)
+  MAR_ABIERTO + anzuelo: -2/3 (-0.6667)
+  MAR_ABIERTO + red: 0 (0.0000)
+Nodos: 22, tiempo: 0.000 s
+Empate: se elige la primera acción en el orden de juego.acciones
+Acción: ARRECIFE + anzuelo
+Resultado: d6 = 6, peces capturados: 1
+
+Fin de la partida: gana el PNJ (persona 4, PNJ 5)

@@ -35,14 +35,14 @@ python3 -m unittest
 | Experimento | Comando | Resultados |
 | --- | --- | --- |
 | 1. Valor inicial y primeras acciones | `python3 -m experimentos.valor_inicial` | `docs/experimento1.md` |
-| 2. Minimax contra minimax | `python3 -m experimentos.minimax_vs_minimax [partidas] [semilla]` | |
+| 2. Minimax contra minimax | `python3 -m experimentos.minimax_vs_minimax [partidas] [semilla]` | `docs/experimento2.md` |
 | 3. Tres PNJ contra dos personas | `python3 -m experimentos.tres_pnj [partidas] [semilla]` | `docs/experimento3.md` |
 | 4. Base contra las variantes | `python3 -m experimentos.comparar_variante [partidas] [semilla]` | `docs/experimento4.md` |
-| Nodos y tiempo con y sin caché | `python3 -m experimentos.medir_cache` | |
+| Nodos y tiempo con y sin caché | `python3 -m experimentos.medir_cache` | `docs/experimento2.md` |
 
 La semilla por defecto es 2026. Las partidas por defecto son 10 000 (experimentos 2 y 4) y
-1 000 por combinación (experimento 3). `medir_cache` tarda cerca de 20 segundos. El experimento 2
-compara el juego base con mal tiempo; el 4 incluye también carnada.
+1 000 por combinación (experimento 3). `medir_cache` tarda cerca de 45 segundos. Todos los experimentos
+cubren los tres juegos.
 
 ## Estructura
 
@@ -53,7 +53,7 @@ compara el juego base con mal tiempo; el 4 incluye también carnada.
 | `consola.py` | interfaz |
 | `experimentos/` | experimentos 1 a 4 y medición del caché |
 | `pruebas/` | pruebas unitarias |
-| `docs/` | informe, resultados y una partida de ejemplo |
+| `docs/` | informe (`informe.pdf`, a partir de `informe_1.md` e `informe_2.md`), resultados y una partida de ejemplo |
 
 `ia/minimax.py` es el mismo en los tres juegos: solo cambian las reglas.
 

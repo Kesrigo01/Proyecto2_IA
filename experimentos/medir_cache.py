@@ -6,12 +6,13 @@ Uso: python3 -m experimentos.medir_cache
 from time import perf_counter
 
 from ia.minimax import Minimax
+from juego.carnada import Carnada
 from juego.juego import JuegoBase
 from juego.mal_tiempo import MalTiempo
 
 
 def main():
-    for juego in (JuegoBase(), MalTiempo()):
+    for juego in (JuegoBase(), MalTiempo(), Carnada()):
         for usar_cache in (True, False):
             ia = Minimax(juego, usar_cache)
             inicio = perf_counter()

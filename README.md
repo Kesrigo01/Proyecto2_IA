@@ -37,12 +37,12 @@ python3 -m unittest
 | 1. Valor inicial y primeras acciones | `python3 -m experimentos.valor_inicial` | `docs/experimento1.md` |
 | 2. Minimax contra minimax | `python3 -m experimentos.minimax_vs_minimax [partidas] [semilla]` | |
 | 3. Tres PNJ contra dos personas | `python3 -m experimentos.tres_pnj [partidas] [semilla]` | `docs/experimento3.md` |
-| 4. Base contra mal tiempo | `python3 -m experimentos.comparar_variante [partidas] [semilla]` | |
+| 4. Base contra las variantes | `python3 -m experimentos.comparar_variante [partidas] [semilla]` | `docs/experimento4.md` |
 | Nodos y tiempo con y sin caché | `python3 -m experimentos.medir_cache` | |
 
 La semilla por defecto es 2026. Las partidas por defecto son 10 000 (experimentos 2 y 4) y
-1 000 por combinación (experimento 3). `medir_cache` tarda cerca de 20 segundos. Los experimentos
-2 y 4 comparan el juego base con mal tiempo; no incluyen carnada.
+1 000 por combinación (experimento 3). `medir_cache` tarda cerca de 20 segundos. El experimento 2
+compara el juego base con mal tiempo; el 4 incluye también carnada.
 
 ## Estructura
 

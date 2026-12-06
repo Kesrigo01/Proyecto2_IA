@@ -4,6 +4,7 @@ from itertools import product
 
 from ia.jugadores import JugadorAzar, JugadorMinimax, JugadorVoraz
 from juego.acciones import Accion, Pesca
+from juego.carnada import Carnada
 from juego.dados import Dados
 from juego.estado import estado_inicial
 from juego.juego import JuegoBase
@@ -30,7 +31,7 @@ class DadosFijos:
 
 class TestLanzar(unittest.TestCase):
     def test_los_dados_siguen_la_distribucion_de_minimax(self):
-        for juego in (JuegoBase(), MalTiempo()):
+        for juego in (JuegoBase(), MalTiempo(), Carnada()):
             estado = juego.inicial().con(zonas=(Zona.ARRECIFE, Zona.BAHIA), puntos=(1, 1))
             for accion in juego.acciones(estado):
                 obtenido = {}
@@ -75,7 +76,7 @@ class TestPartida(unittest.TestCase):
         return jugar(juego, JugadorAzar(juego, 1), JugadorVoraz(juego), Dados(7))
 
     def test_seis_turnos_y_misma_semilla_misma_partida(self):
-        for juego in (JuegoBase(), MalTiempo()):
+        for juego in (JuegoBase(), MalTiempo(), Carnada()):
             final, historial = self.partida(juego)
             self.assertTrue(juego.es_terminal(final))
             self.assertEqual(len(historial), 6)

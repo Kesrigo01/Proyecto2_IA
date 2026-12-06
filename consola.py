@@ -5,13 +5,14 @@ Uso: python3 consola.py
 
 from ia.decision import decidir
 from ia.minimax import Minimax
+from juego.carnada import Carnada
 from juego.dados import Dados
 from juego.estado import PERSONA, PNJ, TURNOS_TOTALES
 from juego.juego import JuegoBase
 from juego.mal_tiempo import MalTiempo
 from juego.mapa import Zona
 
-JUEGOS = (JuegoBase, MalTiempo)
+JUEGOS = (JuegoBase, MalTiempo, Carnada)
 
 
 def elegir_opcion(titulo, opciones):
@@ -35,11 +36,14 @@ def pedir_semilla():
         print("Opción no válida")
 
 
-def mostrar_estado(estado):
+def mostrar_estado(juego, estado):
+    con_carnada = any(juego.inicial().carnadas)
     print(f"\n--- Turno {estado.turno + 1} de {TURNOS_TOTALES} ---")
     for nombre, j in (("Persona", PERSONA), ("PNJ", PNJ)):
         red = "usada" if estado.red_usada[j] else "disponible"
-        print(f"{nombre}: {estado.zonas[j].name}, {estado.puntos[j]} puntos, red {red}")
+        carnada = f", carnadas {estado.carnadas[j]}" if con_carnada else ""
+        print(f"{nombre}: {estado.zonas[j].name}, {estado.puntos[j]} puntos, "
+              f"red {red}{carnada}")
     print("Peces:", ", ".join(f"{z.name} {estado.peces[z]}"
                               for z in Zona if z != Zona.PUERTO))
 
@@ -66,7 +70,7 @@ def main():
     dados = Dados(pedir_semilla())
     estado = juego.inicial()
     while not juego.es_terminal(estado):
-        mostrar_estado(estado)
+        mostrar_estado(juego, estado)
         turno = turno_persona if estado.jugador == PERSONA else turno_pnj
         accion = turno(juego, estado)
         estado, texto = juego.lanzar(estado, accion, dados)

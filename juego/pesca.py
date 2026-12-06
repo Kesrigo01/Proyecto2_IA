@@ -23,6 +23,9 @@ def peces_por_cara(estado, accion):
     if accion.pesca == Pesca.ANZUELO:
         umbral = UMBRAL_ANZUELO[zona] + estorbo
         return [int(cara >= umbral) for cara in range(1, 7)]
+    if accion.pesca == Pesca.ANZUELO_CARNADA:
+        umbral = UMBRAL_ANZUELO[zona] - 1 + estorbo
+        return [int(cara >= umbral) for cara in range(1, 7)]
     if accion.pesca == Pesca.RED:
         # El estorbo se resta antes de aplicar el tope de peces que quedan.
         return [min(max(cara - 2 - estorbo, 0), estado.peces[zona])
@@ -41,6 +44,8 @@ def aplicar(estado, accion, capturados):
                        estado.puntos[j] + capturados * PUNTOS_POR_PEZ[zona]),
         red_usada=cambiar(estado.red_usada, j,
                           estado.red_usada[j] or accion.pesca == Pesca.RED),
+        carnadas=cambiar(estado.carnadas, j,
+                         estado.carnadas[j] - (accion.pesca == Pesca.ANZUELO_CARNADA)),
         turno=estado.turno + 1,
     )
 

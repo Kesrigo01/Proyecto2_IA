@@ -4,8 +4,7 @@
 
 El enunciado pide una variante en la sección 1 y las dos en el título de la sección 3; se
 implementaron las dos. Solo cambian las reglas (`juego/carnada.py`, `juego/mal_tiempo.py`):
-el código de minimax es el mismo. Los experimentos 2 y 4 comparan el juego base con mal
-tiempo; los experimentos 1 y 3 cubren los tres juegos.
+el código de minimax es el mismo. Los cuatro experimentos cubren los tres juegos.
 
 ## 2. Representación del estado
 

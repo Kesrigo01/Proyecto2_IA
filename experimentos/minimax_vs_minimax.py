@@ -10,6 +10,7 @@ from math import sqrt
 
 from ia.jugadores import JugadorMinimax
 from juego.dados import Dados
+from juego.carnada import Carnada
 from juego.juego import JuegoBase
 from juego.mal_tiempo import MalTiempo
 from juego.partida import jugar
@@ -26,7 +27,7 @@ def main():
     partidas = int(sys.argv[1]) if len(sys.argv) > 1 else 10_000
     semilla = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
     print(f"Partidas: {partidas}, semilla: {semilla}")
-    for juego in (JuegoBase(), MalTiempo()):
+    for juego in (JuegoBase(), MalTiempo(), Carnada()):
         jugador, jugadas = simular(juego, partidas, semilla)
         utilidades = [juego.utilidad(final) for final, _ in jugadas]
         promedio = sum(utilidades) / partidas
